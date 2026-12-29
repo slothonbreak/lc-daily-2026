@@ -1,0 +1,52 @@
+The scores are always positive.
+n <= 22 nodes in total
+
+-----------------
+
+Taking notes from the editorial
+
+bitmask
+
+valid topological order 
+= all nodes, not just some of them
+
+For each node,
+Initial score = -1
+
+dynamic programming on a set S
+containing already processed nodes
+
+pre[v] = set of nodes u so that u->v
+Subset of S
+
+I guess S is also a function in v,
+so pre[v] is a subset of S[v]
+
+Because of the limit on n,
+S[v] and pre[v] can be represented as 22-bit masks.
+
+f[S] = max profit with only the nodes in S
+
+So start with f[empty set] = 0
+
+Initialize f[v] = -1
+Can it be initialized to zero?
+
+dp:
+f[v] = max(f[v], f[S] + len(S+v)*score[v])
+
+-----------------------
+
+algorithm
+
+loop through O(n^2) edges to fill "pre"
+- each loop gives you an edge 
+
+loop through f to get S
+- each loop gives you a possible value of S
+- 2^n node combinations as elements
+  
+  loop through nodes to find the next v
+  - each loop gives you a node
+  - n(<=22) nodes as elements
+
